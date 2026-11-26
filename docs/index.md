@@ -8,7 +8,7 @@ as part of<br>
 for<br>
 <font size= "5"> Team 103 </font><br>
 
-**Last updated: October 30, 2026**
+**Last updated: November 25, 2026**
 </center>
 
 ## Introduction
@@ -31,6 +31,8 @@ I design the **force sensing board**, the center board of the daisy chain. It me
 - [Bill of Materials](03-BOM/BOM.md): every component on the board with order quantities, vendors, datasheets and purchase requests
 - [Schematic](04-Schematic/schematic.md): two-sheet KiCad schematic of the force sensing board, with PDF and project downloads
 - [Power Budget](05-Power-Budget/Power-Budget.md): worst-case current budget for the +5 V rail, regulator and 9 V wall adapter
+- [PCB Design](06-PCB-Design/PCB-Design.md): two-layer KiCad layout of the force sensing board, with design checks and manufacturing files
+- [Microcontroller Code](07-Microcontroller-Code/Microcontroller-Code.md): test firmware for the subsystem hardware verification, with the MCC configuration
 
 ## Team Website
 
