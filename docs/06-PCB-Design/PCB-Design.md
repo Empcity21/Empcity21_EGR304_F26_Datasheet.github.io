@@ -8,7 +8,7 @@ title: PCB Design
 
 ## Overview
 
-This page shows the printed circuit board (PCB) layout of the force sensing board, made in KiCad 10 from the updated [schematic](../04-Schematic/schematic.md). The board is 100 mm × 100 mm with two copper layers and no solder mask or silkscreen, so it can be milled at Peralta. It follows the Peralta PCB mill specifications for 0.5 oz copper: signal traces are 20 mil, power traces are 40 mil, and a few short segments are 15 mil, the course minimum. Both layers carry a ground pour, and the whole board uses only 4 vias. My initials (**ZS**) are in large bold text on the top copper, and each side is labeled TOP or BOTTOM with the team name.
+This page shows the printed circuit board (PCB) layout of the force sensing board, made in KiCad 10 from the updated [schematic](../04-Schematic/schematic.md). The board is 100 mm × 100 mm with two copper layers. It was laid out to the Peralta PCB mill specifications for 0.5 oz copper, with no silkscreen layer, and the team then had the final boards manufactured by JLCPCB, which added a green solder mask. The layout rules are: signal traces are 20 mil, power traces are 40 mil, and a few short segments are 15 mil, the course minimum. Both layers carry a ground pour, and the whole board uses only 4 vias. My initials (**ZS**) are in large bold text on the top copper, and each side is labeled TOP or BOTTOM with the team name.
 
 All custom footprints (Curiosity Nano, ribbon connectors, fuse holder, regulator with heatsink, headers and push button) carry my initials and are in my own footprint library, `ZS_Footprints`, which is included in the KiCad project archive below.
 
@@ -18,11 +18,11 @@ All custom footprints (Curiosity Nano, ribbon connectors, fuse holder, regulator
 
 ![PCB top layer: Curiosity Nano in the center, ribbon connectors J1 and J2 in the top corners, signal chain on the right and power input in the bottom right](Zice_PCB_Front.png)
 
-**Figure 1.** Top layer (F.Cu) with the ground pour, footprints and the ZS initials.
+**Figure 1.** Final PCB design from KiCad, top layer (F.Cu) with the ground pour, footprints and the ZS initials.
 
 ![PCB bottom layer: signal traces and the bottom ground pour](Zice_PCB_Back.png)
 
-**Figure 2.** Bottom layer (B.Cu) with the ground pour and the BOTTOM and team-name labels.
+**Figure 2.** Final PCB design from KiCad, bottom layer (B.Cu) with the ground pour and the BOTTOM and team-name labels.
 
 ## Layout Decisions
 
@@ -32,11 +32,31 @@ All custom footprints (Curiosity Nano, ribbon connectors, fuse holder, regulator
 
 **Routing.** Traces are split between the two layers, with only 4 vias, and the ground pour fills the rest of both sides so every ground pin connects without extra traces. Power (+9 V and +5 V) uses the 40 mil Power net class; all other nets use 20 mil. Four M3 mounting holes sit in the corners.
 
+## Physical PCB
+
+The boards were made by JLCPCB from the Gerber files below, then assembled and tested by hand. The finished board passed the subsystem hardware verification and ran in the team system verification with the UI and motor boards.
+
+### Bare PCB Before Assembly
+
+![Bare force sensing PCB, top side, before any parts were soldered](pcb-bare-top.jpg){ width="450" } ![Bare force sensing PCB, bottom side](pcb-bare-bottom.jpg){ width="450" }
+
+**Figure 3.** The bare PCB as received: top (left) and bottom (right).
+
+### Assembled and Tested PCB
+
+![Assembled force sensing board, top side, with the Curiosity Nano, INA125P, regulator and connectors installed](pcb-assembled-top.jpg){ width="450" } ![Assembled force sensing board, bottom side, showing the solder joints](pcb-assembled-bottom.jpg){ width="450" }
+
+**Figure 4.** The assembled and tested board: top (left) and bottom (right).
+
+![The force sensing board in the final system, connected to the load cell, the UI board (ribbon A) and the motor board (ribbon B)](pcb-in-system.jpg){ width="600" }
+
+**Figure 5.** The force sensing board in the final GripRx system, with the load cell on terminal block J4 and both ribbon cables connected.
+
 ## Design Checks
 
 - **Design rules check (DRC):** 0 violations, 0 unconnected items and 0 schematic parity errors with the course rules (see the [DRC screenshot](Zice_DRC_Confirmation.png)).
 - **Board size:** 100.0 mm × 100.0 mm, within the 100 mm × 100 mm limit.
-- **Manufacturing pre-check:** the Gerber files were checked with the JLCDFM online DFM tool. The copper and drill checks reported no danger items; the silkscreen and solder mask warnings do not apply because the milled board has neither (see the [DFM report](Zice_JLCDFM_Report.pdf)).
+- **Manufacturing pre-check:** the Gerber files were checked with the JLCDFM online DFM tool. The copper and drill checks reported no danger items; the silkscreen warnings do not apply because all labels on this board are copper text (see the [DFM report](Zice_JLCDFM_Report.pdf)).
 
 ## Resources
 

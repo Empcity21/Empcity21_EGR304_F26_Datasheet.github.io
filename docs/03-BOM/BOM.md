@@ -4,11 +4,11 @@ title: Bill of Materials
 
 # Bill of Materials: Force Sensing Board
 
-**Zice Sun** · Team 103 · Project: **GripRx** · Updated October 30, 2026
+**Zice Sun** · Team 103 · Project: **GripRx** · Final, December 2026
 
 ## Overview
 
-This page lists every component on my force sensing board schematic, including the parts handed out in class, the parts in my student kit and the parts taken from the Peralta lab stock, plus the debugging hardware (test points, jumpers, the spare GPIO header, the fuse clips and the IC socket). The order quantity follows the course rule: one per instance for the breadboard prototype, one per instance for the PCB, and one or two spares. Parts that can move from the breadboard to the PCB because they sit in a socket or connect by wires (the INA125P, the load cell) are ordered once plus a spare. The table is sorted by vendor, and one purchase request was made for each vendor.
+This is the final bill of materials: it matches the assembled and tested force sensing board. It lists every component on the schematic, including the parts handed out in class, the parts in my student kit and the parts taken from the Peralta lab stock, plus the debugging hardware (test points, jumpers, the spare GPIO header, the fuse clips and the IC socket). The order quantity follows the course rule: one per instance for the breadboard prototype, one per instance for the PCB, and one or two spares. Parts that can move from the breadboard to the PCB because they sit in a socket or connect by wires (the INA125P, the load cell) are ordered once plus a spare. The table is sorted by vendor, and one purchase request was made for each vendor.
 
 ## Budget
 
@@ -111,8 +111,8 @@ My board sits in the middle of the daisy chain, so both ribbon cables (Ribbon A 
 - **F1:** Normal (fast-acting) fuse, as the instructor advised.
 - **J5, JP1, JP2, TP1–TP7:** J5 10 + JP1/JP2 4 + TP1–TP7 7 = 21 pins per board.
 - **U2 socket:** Two 1 x 28 sockets for the Curiosity Nano; one contact is lost at each cut.
-- **Kit parts:** the resistors, LEDs and pushbutton come from my student kit. If any value is missing, I will take it from the Peralta drawers instead of ordering it.
-- **Peralta stock:** row numbers refer to the course stock planning sheet linked on the assignment page, not to bin locations. Quantities are requests; actual values and lead spacing will be checked before the PCB footprints are assigned.
+- **Kit parts:** the resistors, LEDs and pushbutton come from my student kit. Any value not in the kit was taken from the Peralta drawers instead of being ordered.
+- **Peralta stock:** row numbers refer to the course stock planning sheet linked on the assignment page, not to bin locations. Values and lead spacing were checked against the PCB footprints before assembly.
 - **Package size:** every part is through-hole, so the course limit of nothing smaller than 0805 is met, and no part is a breakout module.
 
 ## Purchase Requests

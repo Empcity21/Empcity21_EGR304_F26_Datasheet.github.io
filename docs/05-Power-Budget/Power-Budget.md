@@ -42,9 +42,19 @@ This is version 2 of the budget. Following instructor feedback, the MCP6004 quad
 
 **E. Battery life.** Not applicable: the board is powered from the wall and has no battery.
 
+## How I Used the Power Budget
+
+The budget is the final one: the board was built exactly as budgeted, with the INA125P, the passive RC filter and no op amp. I used it at three points in the design.
+
+1. **Choosing the regulator.** The worst-case rail current of 459.4 mA ruled out the 250 mA MCP1702 before any layout work, and left the L7805ABV-DG (1.5 A) and the LM2940CT-5.0 as the only candidates.
+2. **Deciding on a heatsink and the board layout.** Multiplying the worst-case current by the 4 V drop across the regulator gave about 1.8 W, which is too much for a bare TO-220 package. That number is why the regulator has a heatsink, and why its PCB footprint includes the heatsink outline with nothing else placed under it.
+3. **Choosing the wall adapter.** The source check (adapter current minus the full regulator rating) showed that the class-issued 9 V 3 A adapter passes with 1.5 A to spare while a 1 A adapter fails, so no adapter had to be bought.
+
+Because every current in the budget is an absolute maximum, the result is an upper bound. In normal operation the microcontroller runs well below its 350 mA pin limit and the INA125P never drives a short circuit, so the board draws far less than the budget and the regulator runs far cooler. Using maximum values cost nothing here, since the class parts already had the margin, and it guaranteed the supply would never limit the design.
+
 ## Conclusions
 
-The force sensing board needs only one regulated +5 V rail. In the worst case it needs 459.4 mA including the 25 % safety margin; the L7805ABV-DG regulator (1500 mA) and the 9 V 3 A adapter (3000 mA) both have positive remaining current, so the selected regulator and power source are sufficient. The main design consequence is heat: the regulator must have a heatsink so that it stays safe even at the worst-case current.
+The force sensing board needs only one regulated +5 V rail. In the worst case it needs 459.4 mA including the 25 % safety margin; the L7805ABV-DG regulator (1500 mA) and the 9 V 3 A adapter (3000 mA) both have positive remaining current, so the selected regulator and power source are sufficient. The main design consequence is heat: the regulator has a heatsink so that it stays safe even at the worst-case current. The board ran from the 9 V adapter through the subsystem and team system verification without any supply problem.
 
 ## Resources
 

@@ -8,7 +8,7 @@ as part of<br>
 for<br>
 <font size= "5"> Team 103 </font><br>
 
-**Last updated: November 25, 2026**
+**Last updated: December 7, 2026**
 </center>
 
 ## Introduction
@@ -22,7 +22,7 @@ Team 103 is designing **GripRx**, a prescription-based automatic-resistance grip
 
 ### My Contribution
 
-I design the **force sensing board**, the center board of the daisy chain. It measures grip force (load cell, INA125P instrumentation amplifier and a passive RC low-pass filter into the ADC), runs the training-session logic, and exchanges messages with the UI board and the motor board.
+I designed the **force sensing board**, the center board of the daisy chain. It measures grip force (load cell, INA125P instrumentation amplifier and a passive RC low-pass filter into the ADC), runs the training-session logic, and exchanges messages with the UI board and the motor board.
 
 ## Datasheet Pages
 
@@ -33,7 +33,9 @@ I design the **force sensing board**, the center board of the daisy chain. It me
 - [Power Budget](05-Power-Budget/Power-Budget.md): worst-case current budget for the +5 V rail, regulator and 9 V wall adapter
 - [PCB Design](06-PCB-Design/PCB-Design.md): two-layer KiCad layout of the force sensing board, with design checks and manufacturing files
 - [Microcontroller Code](07-Microcontroller-Code/Microcontroller-Code.md): test firmware for the subsystem hardware verification, with the MCC configuration
+- [Hardware V2.0](08-Hardware-V2/Hardware-V2.md): what I would change in a second version of the board, marked on the schematic
+- [Resources](09-Resources/Resources.md): the final MPLAB X firmware project used in the team system
 
 ## Team Website
 
-- [Team 103 GripRx website](https://egr304-2026-f-103.github.io/): team organization, user needs, product requirements, design ideation, team block diagram and software proposal
+- [Team 103 GripRx website](https://egr304-2026-f-103.github.io/): team organization, user needs, product requirements, design ideation, team block diagram, software, Version 2.0 and reflection

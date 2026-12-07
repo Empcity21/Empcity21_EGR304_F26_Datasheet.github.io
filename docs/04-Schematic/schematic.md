@@ -22,15 +22,16 @@ This schematic shows the GripRx force sensing board. Sheet 1 contains the 9 V in
 
 **Accurate force for the therapist's prescription (SW-06, MF-03).** The load cell gives about 0.1 mV per kgf at 5 V excitation. The INA125P amplifies the bridge difference by G = 4 + 60 kΩ / R2 = 604 and rejects the 2.5 V common-mode voltage. Its reference pins are wired so that VREFOUT is the internal 1.24 V bandgap (VREFOUT tied to VREFBG), and that voltage drives the IAREF pin. Zero force therefore reads 1.24 V instead of sitting at the bottom rail, and 40 kgf reads about 1.24 V + 604 × 4 mV ≈ 3.7 V, inside the amplifier's output swing on a 5 V supply. With the 12-bit ADC, 0.1 kgf is about 5 counts, which meets the 0.1 kgf resolution goal. Calibration uses known weights; test point TP4 (INA_OUT), TP5 (FORCE_FILT) and TP6 (IA_REF) let each stage be measured.
 
-**A steady reading at the speed of a grip (UX-02).** A grip changes at only a few hertz. The RC filter (cutoff about 10.6 Hz) passes that, reduces 60 Hz mains pickup by about 15 dB, and its 1 µF capacitor holds the ADC input steady while the converter samples. Averaging in firmware over one mains period removes the rest, and the reading still updates far faster than the 5 Hz display requirement.
+**A steady reading at the speed of a grip (UX-02).** A grip changes at only a few hertz. The RC filter (cutoff about 10.6 Hz) passes that, reduces 60 Hz mains pickup by about 15 dB, and its 1 µF capacitor holds the ADC input steady while the converter samples. Averaging in firmware over one mains period removes the rest, and the reading still updates far faster than the 5 Hz update requirement. In the team system verification the filtered reading was steady enough to count every squeeze without false counts.
 
-**Safety when the force is too high or a cable comes loose (SF-01).** The force board drives FORCE_OK (RD1, through R8) to the motor board, which has a pull-down on that line, so the motor releases if the force board says so or if the cable is unplugged. UI_RUN from the UI board has a 10 kΩ pull-down (R9) here, so an unplugged UI cable reads as "stop".
+**Safety when the force is too high or a cable comes loose (SF-01).** The force board drives FORCE_OK (RA6, through R8) to the motor board, which has a pull-down on that line, so the motor releases if the force board says so or if the cable is unplugged. UI_RUN from the UI board has a 10 kΩ pull-down (R9) here, so an unplugged UI cable reads as "stop".
 
 **Safe, simple power (MF-01).** A 1 A fast-acting fuse limits a short, the 1N5822 blocks a reversed adapter, and the L7805 with its datasheet capacitors makes the single 5 V rail. Jumpers JP1 and JP2 separate the board supply from the Curiosity Nano's USB power, so the board can also be tested from USB alone.
 
 ## Resources
 
 - [Schematic (PDF)](Zice_Schematic.pdf)
+- [KiCad project, including both schematic sheets, the PCB and the footprint and symbol libraries (ZIP)](../06-PCB-Design/Zice_PCB_Project.zip)
 
 ## Use of Generative AI
 

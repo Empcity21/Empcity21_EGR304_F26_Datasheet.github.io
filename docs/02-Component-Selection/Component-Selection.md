@@ -92,7 +92,7 @@ Removing the MCP6004 also removes 30 mA from the worst-case power budget and one
 
 **Choice:** Option 1: STMicroelectronics L7805ABV-DG.
 
-**Rationale:** The [power budget](../05-Power-Budget/Power-Budget.md) puts the worst-case 5 V rail current at 459.4 mA including the 25 % safety margin, which rules out the 250 mA MCP1702. Both TO-220 regulators can supply it, but the L7805ABV-DG is already in my kit, is the regulator the whole team uses (shared footprint and spares), and is in stock, while the LM2940 is back-ordered until 2027. Its 2 V dropout is not a problem because the 9 V adapter leaves 2 V of headroom above the 7 V minimum input. At the worst-case budget it would dissipate about 1.8 W ((9 V − 5 V) × 459.4 mA), so I will mount it on a Boyd 507302B00000G TO-220 heatsink (<span>&#36;</span>0.36, 24 °C/W), which keeps the junction near 80 °C even then; at the expected normal draw of under 100 mA it dissipates less than 0.4 W. The L7805ABV-DG meets **MF-04** (a common part, with the LM2940CT-5.0 as the documented alternate) and **MF-05** (issued in class at no cost).
+**Rationale:** The [power budget](../05-Power-Budget/Power-Budget.md) puts the worst-case 5 V rail current at 459.4 mA including the 25 % safety margin, which rules out the 250 mA MCP1702. Both TO-220 regulators can supply it, but the L7805ABV-DG is already in my kit, is the regulator the whole team uses (shared footprint and spares), and is in stock, while the LM2940 is back-ordered until 2027. Its 2 V dropout is not a problem because the 9 V adapter leaves 2 V of headroom above the 7 V minimum input. At the worst-case budget it would dissipate about 1.8 W ((9 V − 5 V) × 459.4 mA), so it is mounted on a Boyd 507302B00000G TO-220 heatsink (<span>&#36;</span>0.36, 24 °C/W), which keeps the junction near 80 °C even then; at the expected normal draw of under 100 mA it dissipates less than 0.4 W. The L7805ABV-DG meets **MF-04** (a common part, with the LM2940CT-5.0 as the documented alternate) and **MF-05** (issued in class at no cost).
 
 ### 5. External Power Source (9 V Wall Adapter)
 
@@ -108,14 +108,17 @@ Removing the MCP6004 also removes 30 mA from the worst-case power budget and one
 
 **Choice:** Option 1: BestCH 9 V 3 A wall adapter (class-issued), with Option 2 as the documented backup.
 
-**Rationale:** The power budget requires the source to supply the full rating of every regulator connected to it. The BestCH adapter supplies 3 A against the L7805's 1.5 A, so 1.5 A remains, and it is already in hand at no cost. A 9 V supply is the best voltage for this board: it gives the L7805 its 2 V of dropout headroom while keeping the regulator's heat lower than a 12 V adapter would. Because the adapter has no manufacturer datasheet, I will measure its polarity and no-load voltage and check the plug fit on the PJ-102AH jack before connecting the board. If it fails those checks, the Triad WSU090-2000 is the replacement: it has a full datasheet and safety listing and still passes the power budget at 2 A. The Adafruit adapter was rejected because its 1 A rating fails the source check. This choice meets **MF-04** (the Triad WSU090-2000 is the documented replacement) and **MF-05** (no cost to the budget).
+**Rationale:** The power budget requires the source to supply the full rating of every regulator connected to it. The BestCH adapter supplies 3 A against the L7805's 1.5 A, so 1.5 A remains, and it is already in hand at no cost. A 9 V supply is the best voltage for this board: it gives the L7805 its 2 V of dropout headroom while keeping the regulator's heat lower than a 12 V adapter would. Because the adapter has no manufacturer datasheet, I checked its polarity, no-load voltage and plug fit on the PJ-102AH jack with a multimeter before the first power-up; it passed and powered the board through the subsystem and team system verification. Had it failed, the Triad WSU090-2000 was the replacement: it has a full datasheet and safety listing and still passes the power budget at 2 A. The Adafruit adapter was rejected because its 1 A rating fails the source check. This choice meets **MF-04** (the Triad WSU090-2000 is the documented replacement) and **MF-05** (no cost to the budget).
 
-## Summary of Selected Components
+## Summary of Final Major Components
 
-*Table 6: Final selections for the force sensing board*
+Every part in Table 6 is on the final, assembled force sensing board and was used in the team system verification. The op amp from Section 3 is not on the final board.
+
+*Table 6: Final major components of the force sensing board*
 
 | Block | Selected part | Unit cost | Qty | Source |
 | --- | --- | --- | --- | --- |
+| Microcontroller | Microchip PIC18F57Q43 Curiosity Nano (DM164150) | <span>&#36;</span>0 | 1 | Issued in class |
 | Load cell | Phidgets 3135_0 | <span>&#36;</span>7.00 | 2 (1 spare) | Phidgets (out of pocket) |
 | Instrumentation amplifier | TI INA125P | <span>&#36;</span>12.78 | 2 (1 spare) | Digi-Key / Mouser |
 | Low-pass filter | Passive RC: 15 kΩ 1 % resistor, 1 µF X7R capacitor | under <span>&#36;</span>1 | 1 set | Digi-Key / lab stock |
@@ -133,17 +136,17 @@ The load cells are bought out of pocket. Everything charged to my <span>&#36;</s
 | Filtered force voltage | ADC (ADCC) | Analog in | RA0 | In | RC low-pass filter output (R5, C8) |
 | FORCE_ANA (analog copy of force) | DAC1 | Analog out | RA2 | Out | J2 pin 6 → motor board (unbuffered) |
 | UART F→M | UART3 TX | Digital | RA3 | Out | J2 pin 1 → motor board |
-| UART M→F | UART3 RX | Digital | RA4 | In | J2 pin 2 ← motor board |
+| UART M→F | UART3 RX (internal weak pull-up on) | Digital | RA4 | In | J2 pin 2 ← motor board |
 | UART F→U | UART1 TX | Digital | RC2 | Out | J1 pin 1 → UI board |
-| UART U→F | UART1 RX | Digital | RC3 | In | J1 pin 2 ← UI board |
+| UART U→F | UART1 RX (internal weak pull-up on) | Digital | RC3 | In | J1 pin 2 ← UI board |
 | UI_RUN | GPIO | Digital in | RD0 | In | J1 pin 3 ← UI board |
-| FORCE_OK (safety line) | GPIO | Digital out | RD1 | Out | J2 pin 3 → motor board |
+| FORCE_OK (safety line) | GPIO | Digital out | RA6 | Out | J2 pin 3 → motor board |
 | Debug LED | GPIO | Digital out | RD2 | Out | Red LED D2 through 1 kΩ (R10) to GND |
 | Debug button | GPIO | Digital in (external 10 kΩ pull-up R11, RC debounce C11) | RD3 | In | Pushbutton SW1 to GND |
 | On-board LED0 | GPIO | Digital out | RF3 | Out | Curiosity Nano LED (built in) |
 | On-board SW0 | GPIO | Digital in | RB4 | In | Curiosity Nano button (built in) |
 | Programming / debug | ICSP | — | RB6, RB7, MCLR | — | Reserved for the on-board debugger |
-| USB serial (CDC) | UART | — | RF0, RF1 | — | Reserved for the debugger's virtual COM port |
+| USB status terminal | UART5 TX / RX | Digital | RF0, RF1 | Out / In | Curiosity Nano virtual COM port (printf) |
 | Target power | VTG | Power | VTG | In | +5 V rail from the L7805ABV-DG |
 | Regulator disable | VOFF | Power | VOFF | In | Tied to GND so the board can be powered through VTG |
 | Ground | GND | Power | GND | — | Board ground, ribbon pin 8 on J1 and J2 |
@@ -152,11 +155,26 @@ The ribbon connector pinouts (J1 to the UI board, J2 to the motor board) are lis
 
 ## MCC Configuration
 
-The pin assignment above was checked in MPLAB Code Configurator (MCC Melody) for the PIC18F57Q43. The clock is the 64 MHz internal oscillator. The ADCC reads the filtered force on RA0 against VDD. DAC1 uses VDD and VSS as references and drives DAC1OUT1 on RA2 (FORCE_ANA). UART1 (RC2 TX, RC3 RX) talks to the UI board and UART3 (RA3 TX, RA4 RX) talks to the motor board, both at 9600 baud, 8 data bits, no parity, 1 stop bit, as in the team software proposal. RD0 (UI_RUN) and RD3 (debug button) are digital inputs with the internal weak pull-ups off, because the board has external resistors; RD1 (FORCE_OK) and RD2 (debug LED) are digital outputs. MCC generated the code with no pin conflicts.
+The final configuration was set in MPLAB Code Configurator (MCC Melody) for the PIC18F57Q43 and is the one used in the team system verification. The clock is the 64 MHz internal oscillator (HFINTOSC).
+
+*Table 8: Final MCC configuration*
+
+| Module | Setting | Pins | Purpose |
+| --- | --- | --- | --- |
+| ADCC | Basic mode, VDD reference, right-justified | RA0 (ANA0) | Filtered force voltage |
+| DAC1 | VDD / VSS references, DAC1OUT1 enabled | RA2 | FORCE_ANA to the motor board |
+| UART1 | 9600 baud, 8N1, interrupt-driven receive and transmit | TX RC2, RX RC3 | J1 link to the UI board |
+| UART3 | 9600 baud, 8N1, interrupt-driven receive and transmit | TX RA3, RX RA4 | J2 link to the motor board |
+| UART5 | 9600 baud, 8N1, Redirect Printf to UART | TX RF0, RX RF1 | USB status terminal |
+| GPIO outputs | Push-pull | RA6 FORCE_OK, RD2 DBG_LED | Safety line and debug LED |
+| GPIO inputs | Digital, weak pull-ups off (external resistors) | RD0 UI_RUN, RD3 DBG_BTN | Run line and debug button |
+| Weak pull-ups | On | RA4, RC3 | Keep the UART receive lines idle-high when a ribbon cable is unplugged |
+
+The UART assignment follows the Peripheral Pin Select (PPS) rules of the 48-pin package: only UART1 can use port C for both TX and RX, UART3 can use ports A and F, and UART5 can use port F, so the two links and the USB terminal each get their own UART. Global interrupts are enabled at start-up because the link UARTs are interrupt-driven. MCC generated the code with no pin conflicts.
 
 ![MCC Pin Grid View for the force sensing board](images/mcc-pin-grid.png){ width="750" }
 
-*Figure 1: MCC Pin Grid View.*
+*Figure 1: MCC Pin Grid View of the final configuration.*
 
 ![MCC Pins table with custom pin names](images/mcc-pins.png){ width="750" }
 
@@ -169,6 +187,10 @@ The pin assignment above was checked in MPLAB Code Configurator (MCC Melody) for
 ![MCC UART1 settings](images/mcc-uart1.png){ width="370" } ![MCC UART3 settings](images/mcc-uart3.png){ width="370" }
 
 *Figure 4: UART1 (left, to the UI board) and UART3 (right, to the motor board) settings.*
+
+![MCC UART5 settings](images/mcc-uart5.png){ width="370" }
+
+*Figure 5: UART5 settings (USB status terminal, Redirect Printf to UART).*
 
 ## Use of Generative AI
 
