@@ -347,6 +347,46 @@
   
 
       
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -730,6 +770,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-i-used-the-power-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      How I Used the Power Budget
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#conclusions" class="md-nav__link">
     <span class="md-ellipsis">
       Conclusions
@@ -855,6 +904,98 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -903,6 +1044,15 @@
   <a href="#how-each-section-was-filled-in" class="md-nav__link">
     <span class="md-ellipsis">
       How Each Section Was Filled In
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-i-used-the-power-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      How I Used the Power Budget
     </span>
   </a>
   
@@ -1000,8 +1150,16 @@
 <p><strong>C. Regulator.</strong> The STMicroelectronics L7805ABV-DG can supply 1500 mA, leaving <strong>1040.6 mA</strong> of spare current on the +5 V rail. At the worst-case load it would dissipate (9 V − 5 V) × 0.459 A ≈ 1.8 W, so it gets a Boyd 507302B00000G TO-220 heatsink; the expected normal draw is under 100 mA (about 0.4 W). The regulator comparison (L7805ABV-DG, LM2940CT-5.0, MCP1702) is in Table 4 of the Component Selection page.</p>
 <p><strong>D. External power source.</strong> The class-issued BestCH 9 V 3 A wall adapter feeds the only regulator. Counting the regulator at its full 1500 mA rating, <strong>1500 mA</strong> remains, so the adapter can supply the board in every case. A 9 V input gives the L7805ABV-DG its required 2 V of dropout headroom (7 V minimum input). The adapter comparison is in Table 5 of the Component Selection page.</p>
 <p><strong>E. Battery life.</strong> Not applicable: the board is powered from the wall and has no battery.</p>
+<h2 id="how-i-used-the-power-budget">How I Used the Power Budget</h2>
+<p>The budget is the final one: the board was built exactly as budgeted, with the INA125P, the passive RC filter and no op amp. I used it at three points in the design.</p>
+<ol>
+<li><strong>Choosing the regulator.</strong> The worst-case rail current of 459.4 mA ruled out the 250 mA MCP1702 before any layout work, and left the L7805ABV-DG (1.5 A) and the LM2940CT-5.0 as the only candidates.</li>
+<li><strong>Deciding on a heatsink and the board layout.</strong> Multiplying the worst-case current by the 4 V drop across the regulator gave about 1.8 W, which is too much for a bare TO-220 package. That number is why the regulator has a heatsink, and why its PCB footprint includes the heatsink outline with nothing else placed under it.</li>
+<li><strong>Choosing the wall adapter.</strong> The source check (adapter current minus the full regulator rating) showed that the class-issued 9 V 3 A adapter passes with 1.5 A to spare while a 1 A adapter fails, so no adapter had to be bought.</li>
+</ol>
+<p>Because every current in the budget is an absolute maximum, the result is an upper bound. In normal operation the microcontroller runs well below its 350 mA pin limit and the INA125P never drives a short circuit, so the board draws far less than the budget and the regulator runs far cooler. Using maximum values cost nothing here, since the class parts already had the margin, and it guaranteed the supply would never limit the design.</p>
 <h2 id="conclusions">Conclusions</h2>
-<p>The force sensing board needs only one regulated +5 V rail. In the worst case it needs 459.4 mA including the 25 % safety margin; the L7805ABV-DG regulator (1500 mA) and the 9 V 3 A adapter (3000 mA) both have positive remaining current, so the selected regulator and power source are sufficient. The main design consequence is heat: the regulator must have a heatsink so that it stays safe even at the worst-case current.</p>
+<p>The force sensing board needs only one regulated +5 V rail. In the worst case it needs 459.4 mA including the 25 % safety margin; the L7805ABV-DG regulator (1500 mA) and the 9 V 3 A adapter (3000 mA) both have positive remaining current, so the selected regulator and power source are sufficient. The main design consequence is heat: the regulator has a heatsink so that it stays safe even at the worst-case current. The board ran from the 9 V adapter through the subsystem and team system verification without any supply problem.</p>
 <h2 id="resources">Resources</h2>
 <p>The power budget is available as a <a href="../PowerBudget_ZiceSun.pdf">PDF</a> and as a <a href="../PowerBudget_ZiceSun.xlsx">Microsoft Excel workbook</a>.</p>
 

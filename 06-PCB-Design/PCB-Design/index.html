@@ -347,6 +347,46 @@
   
 
       
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -776,6 +816,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#physical-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Physical PCB
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Physical PCB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bare-pcb-before-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bare PCB Before Assembly
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembled-and-tested-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Assembled and Tested PCB
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#design-checks" class="md-nav__link">
     <span class="md-ellipsis">
       Design Checks
@@ -864,6 +937,98 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -914,6 +1079,39 @@
       Layout Decisions
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#physical-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Physical PCB
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Physical PCB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bare-pcb-before-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bare PCB Before Assembly
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembled-and-tested-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Assembled and Tested PCB
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -970,23 +1168,33 @@
 <h1 id="pcb-design-force-sensing-board">PCB Design: Force Sensing Board</h1>
 <p><strong>Zice Sun</strong> · Team 103 · Project: <strong>GripRx</strong></p>
 <h2 id="overview">Overview</h2>
-<p>This page shows the printed circuit board (PCB) layout of the force sensing board, made in KiCad 10 from the updated <a href="../../04-Schematic/schematic/">schematic</a>. The board is 100 mm × 100 mm with two copper layers and no solder mask or silkscreen, so it can be milled at Peralta. It follows the Peralta PCB mill specifications for 0.5 oz copper: signal traces are 20 mil, power traces are 40 mil, and a few short segments are 15 mil, the course minimum. Both layers carry a ground pour, and the whole board uses only 4 vias. My initials (<strong>ZS</strong>) are in large bold text on the top copper, and each side is labeled TOP or BOTTOM with the team name.</p>
+<p>This page shows the printed circuit board (PCB) layout of the force sensing board, made in KiCad 10 from the updated <a href="../../04-Schematic/schematic/">schematic</a>. The board is 100 mm × 100 mm with two copper layers. It was laid out to the Peralta PCB mill specifications for 0.5 oz copper, with no silkscreen layer, and the team then had the final boards manufactured by JLCPCB, which added a green solder mask. The layout rules are: signal traces are 20 mil, power traces are 40 mil, and a few short segments are 15 mil, the course minimum. Both layers carry a ground pour, and the whole board uses only 4 vias. My initials (<strong>ZS</strong>) are in large bold text on the top copper, and each side is labeled TOP or BOTTOM with the team name.</p>
 <p>All custom footprints (Curiosity Nano, ribbon connectors, fuse holder, regulator with heatsink, headers and push button) carry my initials and are in my own footprint library, <code>ZS_Footprints</code>, which is included in the KiCad project archive below.</p>
 <p><strong>Note:</strong> if the images below do not display, please download the <a href="../Zice_PCB_Front_Back.pdf">PCB layout PDF</a>.</p>
 <h2 id="pcb-layout">PCB Layout</h2>
 <p><img alt="PCB top layer: Curiosity Nano in the center, ribbon connectors J1 and J2 in the top corners, signal chain on the right and power input in the bottom right" src="../Zice_PCB_Front.png" /></p>
-<p><strong>Figure 1.</strong> Top layer (F.Cu) with the ground pour, footprints and the ZS initials.</p>
+<p><strong>Figure 1.</strong> Final PCB design from KiCad, top layer (F.Cu) with the ground pour, footprints and the ZS initials.</p>
 <p><img alt="PCB bottom layer: signal traces and the bottom ground pour" src="../Zice_PCB_Back.png" /></p>
-<p><strong>Figure 2.</strong> Bottom layer (B.Cu) with the ground pour and the BOTTOM and team-name labels.</p>
+<p><strong>Figure 2.</strong> Final PCB design from KiCad, bottom layer (B.Cu) with the ground pour and the BOTTOM and team-name labels.</p>
 <h2 id="layout-decisions">Layout Decisions</h2>
 <p><strong>Placement by function.</strong> The PIC18F57Q43 Curiosity Nano sits in the middle of the board, so traces to every section stay short. The two ribbon connectors are in the top corners: J1 (UI board) on the left and J2 (motor board) on the right, so both cables leave from the same edge toward my teammates' boards. The load cell signal chain is on the right side: the load cell terminal block J4 is on the board edge, next to the INA125P (U3, in a socket), its gain resistor and the RC low-pass filter, with test points TP4 to TP7 between the stages. The debug LED and debug button are on the left side, and the spare GPIO header J5 is along the bottom.</p>
 <p><strong>Power section.</strong> The 9 V barrel jack J3, the 1 A fuse F1, the 1N5822 reverse-polarity diode D4 and the L7805 regulator U1 are grouped in the bottom-right corner, in the order the current flows. The regulator footprint includes the outline of the TO-220 heatsink, so nothing else is placed under it. The fuse holder footprint was drawn for the 5 × 20 mm holder (22.75 mm pin spacing) from the actual part's dimensions.</p>
 <p><strong>Routing.</strong> Traces are split between the two layers, with only 4 vias, and the ground pour fills the rest of both sides so every ground pin connects without extra traces. Power (+9 V and +5 V) uses the 40 mil Power net class; all other nets use 20 mil. Four M3 mounting holes sit in the corners.</p>
+<h2 id="physical-pcb">Physical PCB</h2>
+<p>The boards were made by JLCPCB from the Gerber files below, then assembled and tested by hand. The finished board passed the subsystem hardware verification and ran in the team system verification with the UI and motor boards.</p>
+<h3 id="bare-pcb-before-assembly">Bare PCB Before Assembly</h3>
+<p><img alt="Bare force sensing PCB, top side, before any parts were soldered" src="../pcb-bare-top.jpg" width="450" /> <img alt="Bare force sensing PCB, bottom side" src="../pcb-bare-bottom.jpg" width="450" /></p>
+<p><strong>Figure 3.</strong> The bare PCB as received: top (left) and bottom (right).</p>
+<h3 id="assembled-and-tested-pcb">Assembled and Tested PCB</h3>
+<p><img alt="Assembled force sensing board, top side, with the Curiosity Nano, INA125P, regulator and connectors installed" src="../pcb-assembled-top.jpg" width="450" /> <img alt="Assembled force sensing board, bottom side, showing the solder joints" src="../pcb-assembled-bottom.jpg" width="450" /></p>
+<p><strong>Figure 4.</strong> The assembled and tested board: top (left) and bottom (right).</p>
+<p><img alt="The force sensing board in the final system, connected to the load cell, the UI board (ribbon A) and the motor board (ribbon B)" src="../pcb-in-system.jpg" width="600" /></p>
+<p><strong>Figure 5.</strong> The force sensing board in the final GripRx system, with the load cell on terminal block J4 and both ribbon cables connected.</p>
 <h2 id="design-checks">Design Checks</h2>
 <ul>
 <li><strong>Design rules check (DRC):</strong> 0 violations, 0 unconnected items and 0 schematic parity errors with the course rules (see the <a href="../Zice_DRC_Confirmation.png">DRC screenshot</a>).</li>
 <li><strong>Board size:</strong> 100.0 mm × 100.0 mm, within the 100 mm × 100 mm limit.</li>
-<li><strong>Manufacturing pre-check:</strong> the Gerber files were checked with the JLCDFM online DFM tool. The copper and drill checks reported no danger items; the silkscreen and solder mask warnings do not apply because the milled board has neither (see the <a href="../Zice_JLCDFM_Report.pdf">DFM report</a>).</li>
+<li><strong>Manufacturing pre-check:</strong> the Gerber files were checked with the JLCDFM online DFM tool. The copper and drill checks reported no danger items; the silkscreen warnings do not apply because all labels on this board are copper text (see the <a href="../Zice_JLCDFM_Report.pdf">DFM report</a>).</li>
 </ul>
 <h2 id="resources">Resources</h2>
 <ul>

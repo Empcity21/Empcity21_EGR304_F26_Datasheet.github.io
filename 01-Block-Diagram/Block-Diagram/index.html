@@ -347,6 +347,46 @@
   
 
       
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -566,9 +606,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#open-items" class="md-nav__link">
+  <a href="#how-each-block-meets-the-team-product-requirements" class="md-nav__link">
     <span class="md-ellipsis">
-      Open Items
+      How Each Block Meets the Team Product Requirements
     </span>
   </a>
   
@@ -875,6 +915,98 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -949,9 +1081,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#open-items" class="md-nav__link">
+  <a href="#how-each-block-meets-the-team-product-requirements" class="md-nav__link">
     <span class="md-ellipsis">
-      Open Items
+      How Each Block Meets the Team Product Requirements
     </span>
   </a>
   
@@ -997,12 +1129,12 @@
 <li><strong>Role in the system.</strong> The force sensing board sits in the middle of the team's daisy chain. It measures grip force, runs the training-session logic, and talks to the UI board (Duotao Gao) on ribbon connector J1 and to the motor board (Gabriel Toneser Facchin) on ribbon connector J2.</li>
 <li><strong>Sensor.</strong> A Phidgets 3135_0 50 kg load cell (Wheatstone bridge) produces a millivolt-level differential signal. It is amplified by a Texas Instruments INA125P instrumentation amplifier (gain 604, using its internal 1.24 V reference) and smoothed by a passive RC low-pass filter (15 kΩ, 1 µF, cutoff about 10.6 Hz) before it reaches the ADC on pin RA0. Each signal-conditioning stage is a separate block. Following instructor feedback, the earlier MCP6004 active filter and op-amp buffers were removed to keep the circuit simple.</li>
 <li><strong>Debug.</strong> A debug LED on RD2 and a debug button on RD3 (10 kΩ pull-up with RC debounce) let the firmware be tested without the other boards.</li>
-<li><strong>Outputs to teammates.</strong> The board has no actuator of its own. It sends a FORCE_OK safety line (digital output RD1) and an analog copy of the force (FORCE_ANA, DAC output RA2) to the motor board, and exchanges UART messages with both boards.</li>
+<li><strong>Outputs to teammates.</strong> The board has no actuator of its own. It sends a FORCE_OK safety line (digital output RA6) and an analog copy of the force (FORCE_ANA, DAC output RA2) to the motor board, and exchanges UART messages with both boards.</li>
 <li><strong>Power.</strong> A 9 V, 3 A wall adapter (BestCH, issued in class) feeds an STMicroelectronics L7805ABV-DG linear regulator, which supplies a regulated 5 V rail to every part on the board. No power is passed over the ribbon cables; pin 8 of each ribbon only shares ground.</li>
 </ul>
 <h2 id="block-diagram">Block Diagram</h2>
 <p><img alt="Block diagram of the force sensing board: load cell, INA125P instrumentation amplifier and passive RC low-pass filter feeding the ADC of a PIC18F57Q43 Curiosity Nano, with UART, digital and DAC connections to ribbon connectors J1 and J2, inside a 5 V regulated region supplied from a 9 V wall adapter" src="../block-diagram.png" /></p>
-<p><strong>Figure 1.</strong> Individual block diagram of the force sensing board, updated after instructor feedback. Arrows show signal direction; every part has its manufacturer and part number.</p>
+<p><strong>Figure 1.</strong> Final individual block diagram of the force sensing board. Arrows show signal direction; every part has its manufacturer and part number.</p>
 <p>The editable source of Figure 1 is available as a <a href="../block-diagram.drawio">draw.io file</a>, and the source and image together as a <a href="../block-diagram-source.zip">zip archive</a>.</p>
 <h2 id="microcontroller-peripherals-and-pins">Microcontroller Peripherals and Pins</h2>
 <p><strong>Table 1.</strong> PIC18F57Q43 Curiosity Nano peripherals used on the force sensing board.</p>
@@ -1037,7 +1169,7 @@
 <tr>
 <td>Digital output</td>
 <td>DO</td>
-<td>RD1</td>
+<td>RA6</td>
 <td>FORCE_OK</td>
 <td>Out</td>
 <td>J2 pin 3 → motor board</td>
@@ -1098,9 +1230,17 @@
 <td>In</td>
 <td>J2 pin 2 ← motor board</td>
 </tr>
+<tr>
+<td>UART5</td>
+<td>UART</td>
+<td>RF0 (TX) / RF1 (RX)</td>
+<td>USB status terminal</td>
+<td>Out / In</td>
+<td>Curiosity Nano USB serial port (printf)</td>
+</tr>
 </tbody>
 </table>
-<p>The UART pins use the default UART1 (RC2/RC3) and UART3 (RA3/RA4) locations, which keeps the debugger pins RB6/RB7 and the USB serial pins RF0/RF1 free.</p>
+<p>The UART pins follow the Peripheral Pin Select (PPS) rules of the 48-pin PIC18F57Q43: only UART1 can use port C for both TX and RX, so J1 uses UART1 on RC2/RC3, J2 uses UART3 on RA3/RA4, and the USB status terminal uses UART5 on RF0/RF1. FORCE_OK was moved from RD1 to RA6 to match the final PCB.</p>
 <h2 id="ribbon-cable-connectors">Ribbon Cable Connectors</h2>
 <p>Both connectors follow the class standard (pins 1–5 digital, pins 6–7 analog, pin 8 ground) and match the team block diagram.</p>
 <p><strong>Table 2.</strong> Connector J1: force sensing board to UI board.</p>
@@ -1190,7 +1330,7 @@
 <td>Digital</td>
 <td>FORCE_OK</td>
 <td>Force → Motor</td>
-<td>RD1 (DO)</td>
+<td>RA6 (DO)</td>
 </tr>
 <tr>
 <td>4–5</td>
@@ -1251,17 +1391,79 @@
 </tr>
 </tbody>
 </table>
-<h2 id="open-items">Open Items</h2>
-<ul>
-<li>The instructor approved the INA125P and advised removing the op-amp filter and buffers; the diagram, component selection, schematic and power budget now reflect that.</li>
-<li>The 9 V adapter is the class-issued BestCH 9 V 3 A unit (no manufacturer part number); its polarity and plug size will be measured before the board is first powered.</li>
-<li>The schematic powers the Curiosity Nano from the 5 V rail through jumper JP1 (JP2 disables its on-board regulator); set its target voltage to 5.0 V so that its I/O levels match the 0–5 V ribbon signals.</li>
-</ul>
+<h2 id="how-each-block-meets-the-team-product-requirements">How Each Block Meets the Team Product Requirements</h2>
+<p><strong>Table 5.</strong> Blocks of the force sensing board and the team product requirements they serve (requirement IDs from the <a href="https://egr304-2026-f-103.github.io/04-Product-Requirements/">team Product Requirements page</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Requirements</th>
+<th>How it helps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load cell (Phidgets 3135_0, 50 kg)</td>
+<td>SW-06, SW-04</td>
+<td>Measures the grip force over the full 0–40 kgf operating range; every repetition and every safety decision starts from this reading.</td>
+</tr>
+<tr>
+<td>INA125P instrumentation amplifier (gain 604)</td>
+<td>SW-06, MF-03</td>
+<td>Raises the millivolt bridge signal to about 60 mV per kg so the 12-bit ADC resolves about 0.02 kg per count; the firmware tares and scales it, which allows calibration with known loads.</td>
+</tr>
+<tr>
+<td>RC low-pass filter (15 kΩ, 1 µF, about 10.6 Hz)</td>
+<td>SW-04, SW-06</td>
+<td>Removes noise above the speed of a human squeeze, so the repetition counter does not count noise as repetitions.</td>
+</tr>
+<tr>
+<td>ADC (RA0)</td>
+<td>SW-04, SF-01</td>
+<td>Samples the force every 20 ms (50 Hz) for repetition counting and the over-force check.</td>
+</tr>
+<tr>
+<td>FORCE_OK line (RA6 → J2 pin 3)</td>
+<td>SF-01</td>
+<td>A dedicated hardware line that drops in the same 20 ms loop that detects over-force or a stop, so the motor releases without waiting for a UART message; the 10 kΩ pull-down on the motor board also releases it if the cable comes loose.</td>
+</tr>
+<tr>
+<td>DAC1 FORCE_ANA (RA2 → J2 pin 6)</td>
+<td>SF-01</td>
+<td>An analog copy of the force for the motor board's second, independent over-force check.</td>
+</tr>
+<tr>
+<td>UART1 to the UI board (J1) and UI_RUN (RD0)</td>
+<td>UX-01, UX-05, SW-04</td>
+<td>Receives the level and the start/stop line, and sends force, repetition and set-complete messages so the UI board can tick for each repetition and play the completion tune.</td>
+</tr>
+<tr>
+<td>UART3 to the motor board (J2)</td>
+<td>SW-01</td>
+<td>Sends the resistance setpoint and receives the motor state, which the board forwards to the UI board.</td>
+</tr>
+<tr>
+<td>Debug LED, debug button, UART5 USB terminal</td>
+<td>MF-01, MF-02</td>
+<td>Let the board be tested on its own: the LED shows FORCE_OK, the button re-zeroes the load cell, and the terminal prints the state every 0.5 s.</td>
+</tr>
+<tr>
+<td>9 V adapter and L7805ABV-DG regulator</td>
+<td>MF-01, MF-04</td>
+<td>Give the board its own regulated 5 V supply, so it can be powered and tested independently of the other boards with a class-issued adapter.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="use-of-generative-ai">Use of Generative AI</h2>
 <p>Generative AI (Claude) was used to summarize the assignment requirements, draft the layout of the draw.io block diagram from the team block diagram and the course template, and draft the text and tables on this page. I reviewed and edited the diagram, the pin assignments and the text before submission.</p>
 <p>Query text:</p>
 <ol>
-<li>I am doing the individual assignment, give me detailed instructions and explanation on each part. [link to the Individual -- Block Diagram assignment]</li>
+<li>
+<p>I am doing the individual assignment, give me detailed instructions and explanation on each part. [link to the Individual -- Block Diagram assignment]</p>
+</li>
+<li>
+<p>Check the schematics file, are all assignment requirements met? [team Product Requirements page]</p>
+</li>
 </ol>
 
 

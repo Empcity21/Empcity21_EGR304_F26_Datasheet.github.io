@@ -347,6 +347,46 @@
   
 
       
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -842,6 +882,98 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -937,12 +1069,13 @@
 <p><strong>Figure 2.</strong> Sheet 2: load cell signal chain and debug.</p>
 <h2 id="how-the-circuit-meets-the-user-needs">How the Circuit Meets the User Needs</h2>
 <p><strong>Accurate force for the therapist's prescription (SW-06, MF-03).</strong> The load cell gives about 0.1 mV per kgf at 5 V excitation. The INA125P amplifies the bridge difference by G = 4 + 60 kΩ / R2 = 604 and rejects the 2.5 V common-mode voltage. Its reference pins are wired so that VREFOUT is the internal 1.24 V bandgap (VREFOUT tied to VREFBG), and that voltage drives the IAREF pin. Zero force therefore reads 1.24 V instead of sitting at the bottom rail, and 40 kgf reads about 1.24 V + 604 × 4 mV ≈ 3.7 V, inside the amplifier's output swing on a 5 V supply. With the 12-bit ADC, 0.1 kgf is about 5 counts, which meets the 0.1 kgf resolution goal. Calibration uses known weights; test point TP4 (INA_OUT), TP5 (FORCE_FILT) and TP6 (IA_REF) let each stage be measured.</p>
-<p><strong>A steady reading at the speed of a grip (UX-02).</strong> A grip changes at only a few hertz. The RC filter (cutoff about 10.6 Hz) passes that, reduces 60 Hz mains pickup by about 15 dB, and its 1 µF capacitor holds the ADC input steady while the converter samples. Averaging in firmware over one mains period removes the rest, and the reading still updates far faster than the 5 Hz display requirement.</p>
-<p><strong>Safety when the force is too high or a cable comes loose (SF-01).</strong> The force board drives FORCE_OK (RD1, through R8) to the motor board, which has a pull-down on that line, so the motor releases if the force board says so or if the cable is unplugged. UI_RUN from the UI board has a 10 kΩ pull-down (R9) here, so an unplugged UI cable reads as "stop".</p>
+<p><strong>A steady reading at the speed of a grip (UX-02).</strong> A grip changes at only a few hertz. The RC filter (cutoff about 10.6 Hz) passes that, reduces 60 Hz mains pickup by about 15 dB, and its 1 µF capacitor holds the ADC input steady while the converter samples. Averaging in firmware over one mains period removes the rest, and the reading still updates far faster than the 5 Hz update requirement. In the team system verification the filtered reading was steady enough to count every squeeze without false counts.</p>
+<p><strong>Safety when the force is too high or a cable comes loose (SF-01).</strong> The force board drives FORCE_OK (RA6, through R8) to the motor board, which has a pull-down on that line, so the motor releases if the force board says so or if the cable is unplugged. UI_RUN from the UI board has a 10 kΩ pull-down (R9) here, so an unplugged UI cable reads as "stop".</p>
 <p><strong>Safe, simple power (MF-01).</strong> A 1 A fast-acting fuse limits a short, the 1N5822 blocks a reversed adapter, and the L7805 with its datasheet capacitors makes the single 5 V rail. Jumpers JP1 and JP2 separate the board supply from the Curiosity Nano's USB power, so the board can also be tested from USB alone.</p>
 <h2 id="resources">Resources</h2>
 <ul>
 <li><a href="../Zice_Schematic.pdf">Schematic (PDF)</a></li>
+<li><a href="../../06-PCB-Design/Zice_PCB_Project.zip">KiCad project, including both schematic sheets, the PCB and the footprint and symbol libraries (ZIP)</a></li>
 </ul>
 <h2 id="use-of-generative-ai">Use of Generative AI</h2>
 <p>I used Claude (Anthropic) for this assignment. Claude produced a reference schematic drawing and parts list, fixed the U4A input polarity, a label typo and six missing connections. I did the rest of the wiring, the layout and the section labels myself. Full queries:</p>
